@@ -1,8 +1,8 @@
 {
-  "version": "0.40.1",
+  "version": "0.40.2",
   "url": "https://github.com/caine777-data/mire-releases/releases/latest",
-  "notes": "Installeur aux couleurs de Mire.",
+  "notes": "Correction : l'interface ne se fige plus après l'ajout d'un gros dossier.",
   "version_minimale": "",
   "obligatoire": false,
-  "sha256": "79af4e425c740c2e56d850384e78d358fe4251af9770e8e325083751711a1712"
+  "sha256": "64a45d36d3fdf750cd41b13b6ef4399b7a4461af86e6b627a8e5d835383f3be2"
 }
