@@ -1,0 +1,8 @@
+{
+  "version": "0.40.0",
+  "url": "https://github.com/caine777-data/mire-releases/releases/latest",
+  "notes": "Première version publique : mise à jour en un clic sous Windows.",
+  "version_minimale": "",
+  "obligatoire": false,
+  "sha256": "8fe79feb507b7ebe907966390b2ce063b1d6ef56f669a9642799326d6fde5583"
+}
