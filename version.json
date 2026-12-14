@@ -1,8 +1,8 @@
 {
-  "version": "0.40.2",
+  "version": "0.49.4",
   "url": "https://github.com/caine777-data/mire-releases/releases/latest",
-  "notes": "Correction : l'interface ne se fige plus après l'ajout d'un gros dossier.",
+  "notes": "Nouvelle version disponible.",
   "version_minimale": "",
   "obligatoire": false,
-  "sha256": "64a45d36d3fdf750cd41b13b6ef4399b7a4461af86e6b627a8e5d835383f3be2"
+  "sha256": "66340e81dca4cee76692a602485ab7feca07551ac7e7f69bbb4350e6aa8c68d1"
 }
