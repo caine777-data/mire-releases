@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mire, licences et code source</title>
+<link rel="icon" href="images/mire.svg">
+<style>
+/* Mêmes jetons que l'appli (DESIGN.md) : fond d'antenne, sept encres dans l'ordre de la mire, angles vifs. */
+@font-face { font-family: Unbounded; src: url(polices/Unbounded.ttf); font-weight: 200 900; font-display: swap }
+@font-face { font-family: "Schibsted Grotesk"; src: url(polices/SchibstedGrotesk.ttf); font-weight: 400 900; font-display: swap }
+:root {
+  --crete: #f6f6f0; --fond: #0c0c0c; --surface: #141414; --surface2: #1f1f1f; --trait: #2e2e2e; --texte: #d9d9d2; --texte2: #a2a29b;
+  --gris: #bdbdb6; --jaune: #e4cf1c; --cyan: #1cc4d2; --vert: #33c04d; --magenta: #d443bd; --rouge: #e6432e; --bleu: #3a5be0;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--fond); color: var(--texte); font: 400 1.0625rem/1.6 "Schibsted Grotesk", "Segoe UI", sans-serif; scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+img { display: block; max-width: 100%; height: auto }
+a { color: var(--crete); text-underline-offset: .2em }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--crete); outline-offset: 3px }
+h1, h2 { font-family: Unbounded, sans-serif; color: var(--crete); letter-spacing: -.03em; text-wrap: balance }
+h1 { font-size: clamp(1.9rem, 4.6vw, 4rem); font-weight: 800; line-height: 1.08 }
+h2 { font-size: clamp(1.4rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.15 }
+h3 { font-size: 1.0625rem; font-weight: 700; color: var(--crete) }
+p { max-width: 38rem; text-wrap: pretty }
+
+.barres { display: flex; height: .5rem }
+.barres i { flex: 1 }
+.barres i:nth-child(1) { background: var(--gris) } .barres i:nth-child(2) { background: var(--jaune) } .barres i:nth-child(3) { background: var(--cyan) }
+.barres i:nth-child(4) { background: var(--vert) } .barres i:nth-child(5) { background: var(--magenta) } .barres i:nth-child(6) { background: var(--rouge) }
+.barres i:nth-child(7) { background: var(--bleu) }
+
+.entete { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--marge) }
+.entete b { font: 800 1.5rem Unbounded, sans-serif; letter-spacing: -.02em; color: var(--crete) }
+.entete a { text-decoration: none; padding: .6rem 0 }
+.entete a:hover { text-decoration: underline }
+
+
+.entete b a { padding: 0 }
+main { padding: clamp(1rem, 3vw, 2.5rem) var(--marge) 5rem; max-width: 76rem }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.75rem) }
+h2 { font-size: 1.35rem; margin: 3.2rem 0 .8rem }
+main p { margin-top: .9rem }
+.cadre { overflow-x: auto; margin-top: 1.4rem }
+table { border-collapse: collapse; width: 100% }
+th, td { text-align: left; vertical-align: top; padding: .75rem 1.5rem .75rem 0; border-bottom: 1px solid var(--trait) }
+th { color: var(--texte2); font-weight: 500 }
+td:first-child { color: var(--crete); font-weight: 600; min-width: 11rem }
+pre { margin-top: 1rem; padding: 1.1rem 1.3rem; background: var(--surface); border: 1px solid var(--trait); overflow-x: auto; font: .9rem/1.6 Consolas, Menlo, monospace }
+/* Sur un téléphone, chaque ligne du tableau devient un petit bloc : rien à faire défiler de côté. */
+@media (max-width: 45rem) {
+  thead { display: none }
+  tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--trait) }
+  td { display: block; border: 0; padding: .1rem 0 }
+}
+</style>
+</head>
+<body>
+<div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="entete"><b><a href="index.html">Mire</a></b><a href="index.html">Retour à la page de Mire</a></header>
+<main>
+<h1>Licences et code source</h1>
+<p>Mire est une application Icare &amp; Dédale. Elle s'appuie sur des logiciels libres, livrés avec elle. Voici lesquels, sous quelle licence, et où prendre leur code source.</p>
+
+<h2>Les principaux</h2>
+<div class="cadre"><table><thead><tr><th scope="col">Logiciel</th><th scope="col">Rôle dans Mire</th><th scope="col">Licence</th><th scope="col">Où le trouver</th></tr></thead><tbody><tr><td>FFmpeg n9.0.3</td><td>Décodage de l'image et du son</td><td><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1</a> ou ultérieure</td><td><a href="https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n9.0.3.tar.gz">Code source</a></td></tr><tr><td>mpv v0.42.0 (libmpv)</td><td>Lecture</td><td><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1</a> ou ultérieure</td><td><a href="https://github.com/mpv-player/mpv/archive/refs/tags/v0.42.0.tar.gz">Code source</a></td></tr><tr><td>Qt 6.12.1</td><td>Interface</td><td><a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3</a></td><td><a href="https://download.qt.io/official_releases/qt/6.12/6.12.1/single/">Code source</a></td></tr><tr><td>PySide6 6.12.1</td><td>Lien entre Python et Qt</td><td><a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3</a></td><td><a href="https://download.qt.io/official_releases/QtForPython/pyside6/">Code source</a></td></tr><tr><td>python-mpv 1.0.8</td><td>Lien entre Python et mpv</td><td><a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1</a> ou ultérieure</td><td><a href="https://github.com/jaseg/python-mpv">Code source</a></td></tr><tr><td>Python 3.14</td><td>Langage de l'application</td><td>PSF</td><td><a href="https://www.python.org/downloads/source/">Code source</a></td></tr><tr><td>segno, certifi</td><td>QR code de la télécommande, certificats</td><td>BSD, MPL 2.0</td><td><a href="https://pypi.org/project/segno/">segno</a>, <a href="https://pypi.org/project/certifi/">certifi</a></td></tr><tr><td>Unbounded, Schibsted Grotesk</td><td>Polices</td><td><a href="https://openfontlicense.org">SIL OFL 1.1</a></td><td><a href="https://fonts.google.com/specimen/Unbounded">Unbounded</a>, <a href="https://fonts.google.com/specimen/Schibsted+Grotesk">Schibsted Grotesk</a></td></tr></tbody></table></div>
+<p>Le code de FFmpeg et de mpv n'a pas été modifié. Une copie des deux archives est aussi conservée <a href="https://github.com/caine777-data/mire-releases/releases/tag/sources-libmpv">à côté des installeurs de Mire</a>.</p>
+
+<h2>Remplacer ces bibliothèques</h2>
+<p>FFmpeg, mpv et Qt sont livrés en fichiers séparés, dans le dossier où Mire est installée. Vous pouvez les remplacer par votre propre version, compatible avec celle d'origine.</p>
+<p>Voici les options qui ont servi à les compiler, pour Windows comme pour Mac&nbsp;:</p>
+<pre>FFmpeg n9.0.3
+./configure --enable-shared --disable-static --disable-programs --disable-doc --disable-debug --enable-libdav1d
+
+mpv v0.42.0
+meson setup build --buildtype=release -Dgpl=false -Dlibmpv=true -Dcplayer=false -Dlua=disabled -Djavascript=disabled \
+  -Drubberband=disabled -Dcdda=disabled -Ddvdnav=disabled -Dlibbluray=disabled -Dlibarchive=disabled</pre>
+
+<h2>Les bibliothèques dont mpv a besoin</h2>
+<p>Sous Windows, elles viennent telles quelles de <a href="https://packages.msys2.org/">MSYS2</a>, qui publie le code source de chacune. Sur Mac, elles viennent de <a href="https://formulae.brew.sh/">Homebrew</a>, et leurs versions peuvent différer. La liste complète accompagne l'installation Windows, dans le fichier LICENCES.txt.</p>
+<div class="cadre"><table><thead><tr><th scope="col">Licence</th><th scope="col">Bibliothèques (versions Windows)</th></tr></thead><tbody><tr><td>LGPL 2.1 ou ultérieure</td><td>fribidi 1.0.18, glib 2.90.2, graphite2 1.3.15, libiconv 1.19.1, gettext (libintl) 1.0, libplacebo 7.387.0, liblzma 5.8.5</td></tr><tr><td>ISC, MIT, BSD, zlib et proches</td><td>libass 0.17.5, brotli 1.2.1, bzip2 1.0.8, dav1d 1.5.5, libdovi 3.4.0, expat 2.11.0, fontconfig 2.18.4, harfbuzz 15.2.0, libjpeg-turbo 3.2.1, lcms2 2.20, pcre2 10.49, libpng 1.6.59, libunibreak 7.0, winpthreads 14.0.0, zlib 1.4, zimg 3.0.6</td></tr><tr><td>Apache 2.0</td><td>shaderc 2026.5, SPIRV-Cross 1.4.363, chargeur Vulkan 1.4.363</td></tr><tr><td>FreeType (FTL)</td><td>freetype 2.15.0</td></tr><tr><td>MPL 1.1</td><td>uchardet 0.0.8</td></tr><tr><td>GPL 3 avec l'exception de GCC</td><td>libgcc et libstdc++ 16.2.0 : cette exception permet de les livrer avec n'importe quelle application</td></tr></tbody></table></div>
+
+<h2>Les services en ligne</h2>
+<p>Les affiches et les résumés viennent de <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+<p>Les radios viennent de l'annuaire libre <a href="https://www.radio-browser.info">Radio Browser</a>.</p>
+</main>
+</body>
+</html>

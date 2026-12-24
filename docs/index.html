@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mire, vos vidéos deviennent des chaînes de télé</title>
+<meta name="description" content="Mire est un lecteur vidéo gratuit pour Windows et Mac. Vos films, vos séries et vos vidéos de famille y deviennent des chaînes de télé, avec un guide des programmes.">
+<!-- Aperçu montré quand on partage le lien : il faut des adresses complètes. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://caine777-data.github.io/mire-releases/">
+<meta property="og:title" content="Mire transforme vos vidéos en chaînes de télé">
+<meta property="og:description" content="Vous allumez, un film a déjà commencé. Vous zappez, et voilà le Noël de 1994. Gratuit, pour Windows et Mac.">
+<meta property="og:image" content="https://caine777-data.github.io/mire-releases/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/mire.svg">
+<style>
+/* Mêmes jetons que l'appli (DESIGN.md) : fond d'antenne, sept encres dans l'ordre de la mire, angles vifs. */
+@font-face { font-family: Unbounded; src: url(polices/Unbounded.ttf); font-weight: 200 900; font-display: swap }
+@font-face { font-family: "Schibsted Grotesk"; src: url(polices/SchibstedGrotesk.ttf); font-weight: 400 900; font-display: swap }
+:root {
+  --crete: #f6f6f0; --fond: #0c0c0c; --surface: #141414; --surface2: #1f1f1f; --trait: #2e2e2e; --texte: #d9d9d2; --texte2: #a2a29b;
+  --gris: #bdbdb6; --jaune: #e4cf1c; --cyan: #1cc4d2; --vert: #33c04d; --magenta: #d443bd; --rouge: #e6432e; --bleu: #3a5be0;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--fond); color: var(--texte); font: 400 1.0625rem/1.6 "Schibsted Grotesk", "Segoe UI", sans-serif; scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+img { display: block; max-width: 100%; height: auto }
+a { color: var(--crete); text-underline-offset: .2em }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--crete); outline-offset: 3px }
+h1, h2 { font-family: Unbounded, sans-serif; color: var(--crete); letter-spacing: -.03em; text-wrap: balance }
+h1 { font-size: clamp(1.9rem, 4.6vw, 4rem); font-weight: 800; line-height: 1.08 }
+h2 { font-size: clamp(1.4rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.15 }
+h3 { font-size: 1.0625rem; font-weight: 700; color: var(--crete) }
+p { max-width: 38rem; text-wrap: pretty }
+
+.barres { display: flex; height: .5rem }
+.barres i { flex: 1 }
+.barres i:nth-child(1) { background: var(--gris) } .barres i:nth-child(2) { background: var(--jaune) } .barres i:nth-child(3) { background: var(--cyan) }
+.barres i:nth-child(4) { background: var(--vert) } .barres i:nth-child(5) { background: var(--magenta) } .barres i:nth-child(6) { background: var(--rouge) }
+.barres i:nth-child(7) { background: var(--bleu) }
+
+.entete { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--marge) }
+.entete b { font: 800 1.5rem Unbounded, sans-serif; letter-spacing: -.02em; color: var(--crete) }
+.entete a { text-decoration: none; padding: .6rem 0 }
+.entete a:hover { text-decoration: underline }
+
+.ouverture { padding: clamp(1.5rem, 4vw, 3.5rem) var(--marge) 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end }
+.ouverture p { font-size: 1.2rem }
+.telecharger { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem }
+.bouton { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.5rem; font-weight: 650; text-decoration: none; border: 1px solid var(--trait); color: var(--crete); background: var(--surface) }
+.bouton:hover { background: var(--surface2) }
+.bouton.principal { background: var(--jaune); color: #0c0c0c; border-color: var(--jaune) }
+.bouton.principal:hover { background: #f3e04a }
+.precision { margin-top: .8rem; font-size: .95rem !important; color: var(--texte2) }
+
+/* Le poste : une vraie capture de Mire par chaîne, la neige de l'appli entre deux. */
+.poste { margin: clamp(2rem, 5vw, 4rem) var(--marge) 0 }
+.ecran { position: relative; aspect-ratio: 1600 / 692; background: #000; overflow: hidden; border: 1px solid var(--trait) }
+.ecran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden }
+.ecran img.active { visibility: visible }
+.ecran .neige { position: absolute; inset: 0; background: url(images/neige.png) 0 0 / 256px; visibility: hidden }
+.ecran.zappe .neige { visibility: visible; animation: neige .28s steps(5) }
+@keyframes neige { to { background-position: 137px 211px } }
+.zapette { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--trait); border-top: 0 }
+.zapette button { font: inherit; text-align: left; color: var(--texte2); background: var(--surface); border: 0; border-left: 1px solid var(--trait); padding: .9rem 1.1rem 1rem; cursor: pointer; border-bottom: .3rem solid transparent }
+.zapette button:first-child { border-left: 0 }
+.zapette button b { display: block; color: var(--texte); font-weight: 650 }
+.zapette button:hover { background: var(--surface2) }
+.zapette button[aria-pressed=true] { background: var(--crete); color: #44443f; border-bottom-color: var(--encre) }
+.zapette button[aria-pressed=true] b { color: #0c0c0c }
+.zapette button:focus-visible { outline-offset: -5px; outline-color: var(--cyan) }
+
+section { padding: clamp(4rem, 9vw, 8rem) var(--marge) 0 }
+section > p { margin-top: 1.1rem }
+.capture { border: 1px solid var(--trait); width: 100% }
+section > .capture { margin-top: 2.4rem }
+
+/* La soirée : une page de programme télé. */
+.soiree { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 5rem }
+.soiree p { margin-top: 1.1rem }
+.programme { list-style: none; padding: 0; border-top: 1px solid var(--trait) }
+.programme li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; align-items: center; padding: 1.05rem 0; border-bottom: 1px solid var(--trait) }
+.programme .numero { font: 700 1.6rem/1 Unbounded, sans-serif; color: var(--crete); padding: .55rem 0 .55rem .8rem; border-left: .3rem solid var(--encre) }
+.programme span { display: block; color: var(--texte2) }
+
+.salon { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2rem 3.5rem; align-items: center }
+.salon p { margin-top: 1.1rem }
+
+.reste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 4rem; margin-top: 2.4rem }
+.reste p { margin-top: .3rem }
+.etapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; margin-top: 2.4rem }
+.etapes ol { padding-left: 1.3rem; margin: .8rem 0 1.4rem }
+.etapes li { padding: .25rem 0 .25rem .3rem }
+
+footer { margin-top: clamp(4rem, 9vw, 8rem); background: var(--surface); color: var(--texte2); font-size: .95rem }
+footer div.fin { padding: 2.6rem var(--marge) 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 4rem }
+footer img { width: 5.5rem; margin-bottom: .7rem }
+
+@media (max-width: 56rem) {
+  .ouverture, .soiree, .salon, .reste, .etapes, footer div.fin { grid-template-columns: minmax(0, 1fr) }
+  .poste { margin-inline: 0 }
+  .ecran { border-inline: 0 }
+  .zapette { grid-template-columns: repeat(5, minmax(8.6rem, 1fr)); overflow-x: auto; border-inline: 0 }
+  /* Sur un téléphone, une capture entière serait illisible : on en montre le coin utile, plus gros. */
+  .ecran { aspect-ratio: 4 / 3 }
+  .ecran img, .capture { object-fit: cover; object-position: left top }
+  .ecran img { object-position: left bottom }
+  .capture { aspect-ratio: 1 }
+  .bouton { flex: 1 1 100%; justify-content: center }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .ecran.zappe .neige { animation: none; visibility: hidden } }
+</style>
+</head>
+<body>
+<div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="entete"><b>Mire</b><a href="#installer">Télécharger</a></header>
+
+<main>
+<div class="ouverture">
+  <h1>Mire transforme vos vidéos en chaînes de télé.</h1>
+  <div>
+    <p>Vous allumez, un film a déjà commencé. Vous zappez, et voilà le Noël de 1994.</p>
+    <div class="telecharger">
+      <a class="bouton principal" href="https://github.com/caine777-data/mire-releases/releases/latest/download/Mire-Windows-Setup.exe">Télécharger pour Windows</a>
+      <a class="bouton" href="https://github.com/caine777-data/mire-releases/releases/latest/download/Mire-macOS.dmg">Pour Mac</a>
+    </div>
+    <p class="precision">Gratuit. Sans compte et sans serveur à installer.</p>
+  </div>
+</div>
+
+<div class="poste">
+  <div class="ecran" id="ecran">
+    <img class="active" src="images/chaine_1.jpg" alt="La chaîne Ciné du soir dans Mire">
+    <img src="images/chaine_3.jpg" alt="La chaîne Séries en continu dans Mire">
+    <img src="images/chaine_5.jpg" alt="La chaîne Souvenirs dans Mire : une vidéo de famille">
+    <img src="images/chaine_12.jpg" alt="La chaîne Jeunesse dans Mire">
+    <img src="images/chaine_13.jpg" alt="La chaîne Séance de minuit dans Mire">
+    <div class="neige"></div>
+  </div>
+  <div class="zapette" id="zapette" role="group" aria-label="Changer de chaîne">
+    <button aria-pressed="true" style="--encre: var(--jaune)">Chaîne 1<b>Ciné du soir</b></button>
+    <button aria-pressed="false" style="--encre: var(--cyan)">Chaîne 3<b>Séries en continu</b></button>
+    <button aria-pressed="false" style="--encre: var(--vert)">Chaîne 5<b>Souvenirs</b></button>
+    <button aria-pressed="false" style="--encre: var(--gris)">Chaîne 12<b>Jeunesse</b></button>
+    <button aria-pressed="false" style="--encre: var(--jaune)">Chaîne 13<b>Séance de minuit</b></button>
+  </div>
+</div>
+
+<section class="soiree">
+  <div>
+    <h2>Votre soirée est déjà programmée</h2>
+    <p>Mire regarde ce que vous possédez et compose la grille du jour. Demain, elle sera différente.</p>
+    <p>Le film a commencé sans vous&nbsp;? Reprenez-le au début, ou zappez.</p>
+  </div>
+  <ol class="programme">
+    <li><b class="numero" style="--encre: var(--jaune)">1</b><div><h3>Ciné du soir</h3><span>À 20 h 50, un long métrage, de préférence un que vous n'avez pas encore vu.</span></div></li>
+    <li><b class="numero" style="--encre: var(--cyan)">3</b><div><h3>Séries en continu</h3><span>Vos séries, épisode après épisode.</span></div></li>
+    <li><b class="numero" style="--encre: var(--vert)">5</b><div><h3>Souvenirs</h3><span>Vos vidéos de famille, réunies par journée de tournage.</span></div></li>
+    <li><b class="numero" style="--encre: var(--vert)">7</b><div><h3>Ce jour-là</h3><span>Ce que vous aviez filmé à la même date, il y a dix ou trente ans.</span></div></li>
+    <li><b class="numero" style="--encre: var(--cyan)">9</b><div><h3>Marathon</h3><span>Le week-end, une saison ou une saga d'affilée.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Un guide des programmes, comme avant</h2>
+  <p>La chaîne 0 montre ce qui passe maintenant et ce qui vient ensuite, sur toutes vos chaînes.</p>
+  <img class="capture" src="images/guide.jpg" width="1600" height="900" alt="Le Guide de Mire : la grille des chaînes, heure par heure">
+</section>
+
+<section class="salon">
+  <img class="capture" src="images/canape.jpg" width="1600" height="900" alt="L'accueil de Mire en mode Canapé, sur une télévision">
+  <div>
+    <h2>Du bureau au canapé</h2>
+    <p>Branchez l'ordinateur à la télé et passez en mode Canapé : tout grossit, et les flèches suffisent.</p>
+    <p>Pas de télécommande&nbsp;? Votre téléphone en devient une, sans rien installer dessus.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Vos films, bien rangés</h2>
+  <p>Montrez à Mire vos dossiers, sur l'ordinateur ou sur un NAS. Elle retrouve les affiches et les résumés, réunit les épisodes et reprend chaque film où vous l'aviez laissé.</p>
+  <img class="capture" src="images/films.jpg" width="1600" height="900" alt="Le rayon Films de Mire, avec ses affiches">
+</section>
+
+<section>
+  <h2>Ce qui sort de chez vous</h2>
+  <div class="reste">
+    <div><h3>Vos fichiers restent où ils sont</h3><p>Mire les lit sur place, sur votre ordinateur ou votre NAS. Elle ne les envoie nulle part.</p></div>
+    <div><h3>Le titre des films et des séries part chez TMDB</h3><p>C'est ce qui permet de trouver les affiches. Un réglage le coupe. Vos vidéos de famille et votre musique ne sont jamais concernées.</p></div>
+    <div><h3>Les mises à jour et les radios</h3><p>Au démarrage, Mire lit un petit fichier public sur GitHub pour savoir si une nouvelle version existe. Les radios se cherchent dans l'annuaire libre Radio Browser.</p></div>
+    <div><h3>Aucun compte, aucune publicité</h3><p>Il n'y a rien à créer pour s'en servir.</p></div>
+  </div>
+</section>
+
+<section id="installer">
+  <h2>Installer Mire</h2>
+  <div class="etapes">
+    <div>
+      <h3>Windows</h3>
+      <ol><li>Ouvrez le fichier téléchargé.</li><li>Si Windows affiche «&nbsp;Windows a protégé votre ordinateur&nbsp;», cliquez sur Informations complémentaires, puis sur Exécuter quand même.</li><li>Montrez à Mire le dossier de vos films.</li></ol>
+      <a class="bouton principal" href="https://github.com/caine777-data/mire-releases/releases/latest/download/Mire-Windows-Setup.exe">Télécharger pour Windows</a>
+    </div>
+    <div>
+      <h3>Mac à puce Apple</h3>
+      <ol><li>Ouvrez le fichier téléchargé et glissez Mire dans Applications.</li><li>Au premier lancement, macOS le bloque. Allez dans Réglages Système, Confidentialité et sécurité, puis cliquez sur Ouvrir quand même.</li><li>Montrez à Mire le dossier de vos films.</li></ol>
+      <a class="bouton" href="https://github.com/caine777-data/mire-releases/releases/latest/download/Mire-macOS.dmg">Télécharger pour Mac</a>
+    </div>
+  </div>
+  <p class="precision">Ces avertissements s'affichent parce que Mire n'est pas signée par un certificat payant.</p>
+</section>
+</main>
+
+<footer>
+  <div class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="fin">
+    <p>Mire est une application Icare &amp; Dédale. Les films, les séries et les souvenirs montrés sur cette page sont inventés, leurs images ont été créées par ordinateur.</p>
+    <div><img src="images/tmdb.svg" alt="TMDB"><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
+    <p>Mire utilise mpv et FFmpeg sous licence LGPL&nbsp;2.1, et Qt sous licence LGPL&nbsp;3. <a href="licences.html">Licences et code source de ces bibliothèques</a>.</p>
+    <p><a href="https://github.com/caine777-data/mire-releases/releases">Versions précédentes</a>. <a href="https://github.com/caine777-data/mire-releases/issues">Signaler un problème</a>.</p>
+  </div>
+</footer>
+
+<script>
+// La zapette : neige courte entre deux chaînes. Tant que personne n'y touche, le poste zappe seul, sauf si le visiteur a
+// demandé moins d'animations ou si le poste n'est pas à l'écran.
+const ecran = document.getElementById("ecran"), images = [...ecran.querySelectorAll("img")], touches = [...document.querySelectorAll("#zapette button")];
+let rang = 0, visible = false;
+function zapper(vers) {
+  rang = (vers + images.length) % images.length;
+  ecran.classList.remove("zappe"); void ecran.offsetWidth; ecran.classList.add("zappe");
+  images.forEach((image, i) => image.classList.toggle("active", i === rang));
+  touches.forEach((touche, i) => touche.setAttribute("aria-pressed", i === rang));
+  setTimeout(() => ecran.classList.remove("zappe"), 280);
+}
+let seul = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : setInterval(() => visible && zapper(rang + 1), 5000);
+new IntersectionObserver(([vu]) => visible = vu.isIntersecting, { threshold: .4 }).observe(ecran);
+touches.forEach((touche, i) => touche.addEventListener("click", () => { clearInterval(seul); zapper(i); }));
+document.getElementById("zapette").addEventListener("keydown", e => {
+  const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (pas) { clearInterval(seul); zapper(rang + pas); touches[rang].focus(); e.preventDefault(); }
+});
+</script>
+</body>
+</html>
