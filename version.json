@@ -1,9 +1,9 @@
 {
-  "version": "0.99.0",
+  "version": "0.99.1",
   "url": "https://github.com/caine777-data/mire-releases/releases/latest",
   "notes": "Nouvelle version disponible.",
   "notes_langues": {},
   "version_minimale": "",
   "obligatoire": false,
-  "sha256": "a4a7ed38be28cba26affc7f1b3b9575b679f84918fd1815ee3fc0718bdbadb38"
+  "sha256": "3bfcb436e468a7ffe7d2c065b1b06efe42250144bfd60455a6f9dd045f6db8c2"
 }
